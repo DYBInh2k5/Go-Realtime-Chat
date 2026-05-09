@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Go Realtime Chat</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="sidebar">
+        <div>
+          <p class="eyebrow">Go WebSocket</p>
+          <h1>Realtime Chat</h1>
+        </div>
+
+        <form id="join-form" class="join-form">
+          <label>
+            Tên
+            <input id="username" name="username" maxlength="40" autocomplete="name" value="guest" />
+          </label>
+          <label>
+            Phòng
+            <input id="room" name="room" maxlength="40" value="general" />
+          </label>
+          <button type="submit">Vào phòng</button>
+        </form>
+
+        <div class="status">
+          <span id="status-dot" class="dot"></span>
+          <span id="status-text">Chưa kết nối</span>
+        </div>
+      </section>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p>Phòng</p>
+            <h2 id="room-title">general</h2>
+          </div>
+          <span id="user-pill" class="pill">guest</span>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="message-form" class="message-form">
+          <input id="message-input" maxlength="1024" placeholder="Nhập tin nhắn..." autocomplete="off" />
+          <button type="submit">Gửi</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
